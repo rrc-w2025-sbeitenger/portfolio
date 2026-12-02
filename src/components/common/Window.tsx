@@ -19,16 +19,17 @@ function Window({title, children, onClose, draggable=true}: WindowProps){
 
     const content = (
             <div className="overflow-hidden rounded-xl border border-zinc-400 bg-white shadow-[0_5px_0_rgba(0,0,0,0.15)]">
-                <div className="window-header flex h-13 items-center border-b border-zinc-400 bg-zinc-800 px-6 text-xl text-stone-200">
+                <div className="window-header flex h-13 items-center justify-between gap-2 border-b border-zinc-400 bg-zinc-800 px-6 text-xl text-stone-200">
                     {title}
                     {onClose && (
                         <button
                             type="button"
+                            aria-label={`Close ${title} window`}
                             onClick={() => {
                                 onClose();
                                 soundExit.play();
                             }}
-                            className="absolute font-mono flex items-center justify-center text-white text-xl right-0 mr-6 duration-100 hover:scale-110 active:scale-80 z-10 hover:text-red-500"
+                            className="no-drag flex size-11 shrink-0 items-center justify-center font-mono text-xl text-white duration-100 hover:scale-110 active:scale-80 hover:text-red-500"
                         >
                             [x]
                         </button>
